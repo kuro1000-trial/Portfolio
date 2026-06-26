@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── DESIGN TOKENS ─────────────────────────────────── */
+    :root {
+      --ink:       #1a1a2e;
+      --ink-soft:  #4a4a6a;
+      --ink-muted: #8888aa;
+      --page:      #f8f7f4;
+      --surface:   #ffffff;
+      --accent:    #5c4ee8;
+      --accent-2:  #e8504e;
+      --line:      #e4e2de;
+      --mono:      'JetBrains Mono', monospace;
+      --serif:     'DM Serif Display', serif;
+      --sans:      'Inter', sans-serif;
+      --radius:    10px;
+      --transition: 0.22s ease;
+    }
+
+    [data-theme="dark"] {
+      --ink:       #f0eef8;
+      --ink-soft:  #b0aec8;
+      --ink-muted: #6a688a;
+      --page:      #12111e;
+      --surface:   #1e1c30;
+      --accent:    #7b6ef5;
+      --accent-2:  #f06f6e;
+      --line:      #2e2c44;
+    }
+
+    /* ── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.7;
+      transition: background var(--transition), color var(--transition);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ── LAYOUT ─────────────────────────────────────────── */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── NAV ─────────────────────────────────────────────  */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--line);
+      background: var(--page);
+      transition: background var(--transition);
+    }
+    .nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--ink-soft);
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hamburger — hidden on desktop */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    /* JS will add .open to hamburger to animate bars into X */
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--page);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 1rem 1.5rem;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* Theme toggle */
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), transform var(--transition);
+      flex-shrink: 0;
+    }
+    .theme-btn:hover { border-color: var(--accent); transform: rotate(20deg); }
+
+    .nav-controls { display: flex; align-items: center; gap: 1rem; }
+
+    /* ── HERO ─────────────────────────────────────────────  */
+    .hero {
+      padding: 7rem 0 5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+    .hero-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── SECTIONS ─────────────────────────────────────────  */
+    section { padding: 5rem 0; border-bottom: 1px solid var(--line); }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--ink);
+      margin-bottom: 2.5rem;
+      line-height: 1.2;
+    }
+
+    /* ── ABOUT ───────────────────────────────────────────  */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--ink-soft); margin-bottom: 1rem; font-size: 1.0625rem; }
+    .about-skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+    .skill-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 12px;
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      color: var(--ink-soft);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.75rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row .label { color: var(--ink-muted); }
+    .stat-row .value { font-weight: 600; color: var(--ink); }
+
+    /* ── PROJECTS ─────────────────────────────────────────  */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.75rem;
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-card .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .project-card h3 {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .project-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+    .project-card .card-footer {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .card-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink-muted);
+    }
+
+    /* ── CONTACT ──────────────────────────────────────────  */
+    .contact-inner {
+      max-width: 560px;
+    }
+    .contact-inner p {
+      color: var(--ink-soft);
+      font-size: 1.0625rem;
+      margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+    .contact-link .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--page);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────  */
+    footer {
+      padding: 2.5rem 0;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────  */
+    @media (max-width: 640px) {
+      .hamburger { display: flex; }
+      .nav-links { display: none; }
+      .hero { padding: 4rem 0 3rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo">VAN MAGALLANES</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-controls">
+        <!-- JAVASCRIPT LESSON 1: Dark/Light Toggle
+             This button calls the toggleTheme() function when clicked.
+             "onclick" is an EVENT LISTENER — it waits for a click, then runs code. -->
+        <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" id="themeBtn">🌙</button>
+        <!-- JAVASCRIPT LESSON 2: Mobile Menu
+             This button shows/hides the nav on small screens.
+             Notice "hamburger" class — JS will add/remove the "open" class. -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <!-- The mobile dropdown — hidden by default, shown when .open is added -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about"    onclick="closeMenu()">About</a>
+      <a href="#projects" onclick="closeMenu()">Projects</a>
+      <a href="#contact"  onclick="closeMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-label">Portfolio — 2026</p>
+      <h1>Hi, I'm <em>Van Arthur Magallanes</em><br>I build things for the web.</h1>
+      <p class="hero-sub">
+        I'm a trained chef and a trainee web and game developer who loves turning ideas into real, usable products.
+        Currently learning JavaScript, React, Unreal Engine and building my first projects.
+      </p>
+      <a href="#projects" class="hero-cta">See my work ↓</a>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ──────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">01 — About</p>
+      <h2 class="section-heading">A bit about me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a self-taught developer based in the Philippines. I started coding because
+            I wanted to bring my own ideas to life without depending on anyone else.
+          </p>
+          <p>
+            I'm passionate about design, clean code, and making the web a more
+            beautiful place. When I'm not coding, I like to cook, play video games and watch Anime.
+          </p>
+          <div class="about-skills">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Figma</span>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="stat-row">
+            <span class="label">Location</span>
+            <span class="value">Bacolod City 🌏</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Availability</span>
+            <span class="value" style="color: #22c55e;">Open to work ✓</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Experience</span>
+            <span class="value">Learning (1-2 yr)</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Focus</span>
+            <span class="value">Front-end dev</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ───────────────────────────────────────── -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">02 — Projects</p>
+      <h2 class="section-heading">Things I've built</h2>
+      <div class="projects-grid">
+
+        <!-- JAVASCRIPT LESSON 3: onclick on a card
+             Clicking any project card calls openProject() with that project's URL.
+             This is a FUNCTION CALL with an ARGUMENT (the URL string). -->
+        <div class="project-card" onclick="openProject('https://github.com')">
+          <p class="tag">Web App</p>
+          <h3>Project One</h3>
+          <p>A short description of what this project does and what problem it solves.</p>
+          <div class="card-footer">
+            <span class="card-chip">HTML</span>
+            <span class="card-chip">CSS</span>
+            <span class="card-chip">JS</span>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('https://github.com')">
+          <p class="tag">UI Design</p>
+          <h3>Project Two</h3>
+          <p>Another project description. Keep it brief — one or two sentences max.</p>
+          <div class="card-footer">
+            <span class="card-chip">React</span>
+            <span class="card-chip">CSS</span>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('https://github.com')">
+          <p class="tag">Tool</p>
+          <h3>Project Three</h3>
+          <p>Describe what makes this project interesting or what you learned from it.</p>
+          <div class="card-footer">
+            <span class="card-chip">JavaScript</span>
+            <span class="card-chip">API</span>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('https://github.com')">
+          <p class="tag">Clone / Practice</p>
+          <h3>Project Four</h3>
+          <p>Even clones count! They show you can read, understand, and recreate things.</p>
+          <div class="card-footer">
+            <span class="card-chip">HTML</span>
+            <span class="card-chip">CSS</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">03 — Contact</p>
+      <h2 class="section-heading">Let's talk</h2>
+      <div class="contact-inner">
+        <p>I'm currently open to freelance projects and junior developer roles. Feel free to reach out! I reply within a day.</p>
+        <div class="contact-links">
+          <a href="mailto:newvan2019@gmail.com" class="contact-link">
+            <span class="icon">✉️</span>
+            <span>newvan2019@gmail.com</span>
+          </a>
+          <a href="https://github.com/kuro1000-trial" target="_blank" class="contact-link">
+            <span class="icon">⌥</span>
+            <span>github.com/kuro1000-trial</span>
+          </a>
+          <a href="https://facebook.com/vanmagallanes.1" target="_blank" class="contact-link">
+            <span class="icon">f</span>
+            <span>facebook.com/vanmagallanes.1</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <p>Built with HTML, CSS &amp; JavaScript — by Your Name · <span id="year"></span></p>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       JAVASCRIPT — All the interactive magic lives here
+       ══════════════════════════════════════════════════════ -->
+  <script>
+
+    // ── LESSON 1: VARIABLES ─────────────────────────────
+    // "let" creates a variable — a named box to store information.
+    // isDark stores TRUE or FALSE (called a "boolean").
+    let isDark = false;
+
+
+    // ── LESSON 2: FUNCTIONS ──────────────────────────────
+    // A function is a reusable block of code with a name.
+    // You define it once, then call it whenever you need it.
+
+    // FUNCTION: Toggle dark/light mode
+    function toggleTheme() {
+      // Flip the boolean: if false → true, if true → false
+      isDark = !isDark;
+
+      // Get the <body> element from the page
+      const body = document.body;
+
+      // Get the theme toggle button by its ID
+      const btn = document.getElementById('themeBtn');
+
+      if (isDark) {
+        // Add the "dark" attribute to body → applies dark CSS variables
+        body.setAttribute('data-theme', 'dark');
+        // Change the emoji on the button
+        btn.textContent = '☀️';
+      } else {
+        // Remove the attribute → returns to light mode
+        body.removeAttribute('data-theme');
+        btn.textContent = '🌙';
+      }
+    }
+
+
+    // ── LESSON 3: DOM MANIPULATION ───────────────────────
+    // DOM = Document Object Model — the live map of your HTML page.
+    // JavaScript can read, change, add, or remove any element.
+
+    // FUNCTION: Toggle the mobile hamburger menu
+    function toggleMenu() {
+      // querySelector finds an element using a CSS selector
+      const menu       = document.getElementById('mobileMenu');
+      const hamburger  = document.getElementById('hamburger');
+
+      // classList.toggle adds the class if absent, removes it if present
+      menu.classList.toggle('open');
+      hamburger.classList.toggle('open');
+    }
+
+    // FUNCTION: Close the mobile menu (called when a link is tapped)
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+
+
+    // ── LESSON 4: FUNCTIONS WITH PARAMETERS ─────────────
+    // A parameter is a variable that a function receives as input.
+    // Here "url" is the parameter — it holds the link passed in.
+
+    function openProject(url) {
+      // window.open() opens a URL in a new browser tab
+      window.open(url, '_blank');
+    }
+
+
+    // ── LESSON 5: RUNNING CODE ON PAGE LOAD ─────────────
+    // This code runs automatically as soon as the page loads.
+    // Date() creates a date object representing right now.
+    // getFullYear() pulls just the year number from it.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
